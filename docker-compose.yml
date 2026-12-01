@@ -1,30 +1,41 @@
+
 services:
   db:
     image: postgres:16
-    container_name: bookstore_db
+    container_name: bookstore-db
     restart: always
-    env_file:
-      - .env
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-bookstore}
+      POSTGRES_USER: ${POSTGRES_USER:-bookstore}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bookstore}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-bookstore} -d ${POSTGRES_DB:-bookstore}"]
       interval: 5s
       timeout: 5s
       retries: 5
+    networks:
+      - bookstore-network
 
   web:
     build: .
-    container_name: bookstore_web
+    container_name: bookstore-web
+    command: python manage.py runserver 0.0.0.0:8000
     restart: always
     env_file:
       - .env
-    command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
     ports:
       - "8000:8000"
     depends_on:
       db:
         condition: service_healthy
+    networks:
+      - bookstore-network
 
 volumes:
   postgres_data:
+
+networks:
+  bookstore-network:
+    driver: bridge
