@@ -1,4 +1,3 @@
-
 FROM python:3.10-slim
 
 WORKDIR /app
@@ -12,6 +11,8 @@ RUN poetry config virtualenvs.create false \
 
 COPY . .
 
+RUN python manage.py collectstatic --noinput
+
 EXPOSE 8000
 
-CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+CMD ["gunicorn", "bookstore.wsgi:application", "--bind", "0.0.0.0:8000"]

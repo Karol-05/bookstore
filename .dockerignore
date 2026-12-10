@@ -8,3 +8,7 @@ __pycache__
 .pytest_cache
 .coverage
 htmlcov
+
+# Arquivos desnecessários na imagem Docker
+staticfiles/
+bookstore/settings.py.backup
