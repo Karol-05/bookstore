@@ -1,4 +1,4 @@
-from rest_framework.viewsets import ModelViewSet, ReadOnlyModelViewSet
+from rest_framework.viewsets import ModelViewSet
 
 from product.models.category import Category
 from product.models.product import Product
@@ -9,7 +9,7 @@ class CategoryViewSet(ModelViewSet):
     queryset = Category.objects.all().order_by("id")
     serializer_class = CategorySerializer
 
-class ProductViewSet(ReadOnlyModelViewSet):
+class ProductViewSet(ModelViewSet):
     queryset = (
         Product.objects.all()
         .prefetch_related("category")

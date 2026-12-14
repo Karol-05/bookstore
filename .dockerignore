@@ -1,0 +1,14 @@
+.git
+.github
+.env
+.venv
+__pycache__
+*.py[cod]
+*.sqlite3
+.pytest_cache
+.coverage
+htmlcov
+
+# Arquivos desnecessários na imagem Docker
+staticfiles/
+bookstore/settings.py.backup
