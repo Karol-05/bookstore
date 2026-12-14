@@ -17,6 +17,8 @@ ALLOWED_HOSTS = os.getenv(
     "localhost,127.0.0.1,0.0.0.0,ebac-bookstore-api-e89f766eb661.herokuapp.com"
 ).split(",")
 
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
